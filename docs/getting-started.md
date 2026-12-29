@@ -126,6 +126,19 @@ Publique a sua imagem com a tag `prod`. Em até 5 minutos o timer da VM baixa, s
 
 ## Desmontar
 
-Rode `destroy` na ordem **inversa** (edge, appvm, environment, database, network, security, global) e por último o `foundation`. O bucket de state tem versionamento (esvazie as versões antes) e o Vault e os segredos entram em *exclusão agendada*, não imediata.
+Pelo Actions: **Deploy Core**, uma layer por vez, na ordem **inversa**. Rode antes `plan-destroy` para ver o que será removido e só então `destroy`.
+
+| Ordem | Layer | Observação |
+|---|---|---|
+| 1 | `application/edge` | O IP público do balanceador é liberado |
+| 2 | `application/appvm` | Apaga a VM e o disco: **os dados do banco não ficam nela**, mas os containers e logs somem |
+| 3 | `database` | **Apaga os dados do MySQL.** Faça um `mysqldump` pelo Bastion antes, se precisar deles |
+| 4 | `environment` | O bucket de artefatos precisa estar vazio |
+| 5 | `core/network` | Só funciona depois de 1 a 3 (sem recursos presos nas subnets) |
+| 6 | `core/security` | Vault e segredos entram em *exclusão agendada* (7 a 30 dias), não imediata |
+| 7 | `core/global` | O compartimento só é apagado quando está vazio, e leva alguns minutos |
+| 8 | `core/foundation` | **Manual e local** (state local): esvazie **todas as versões** do bucket de state (versionamento ligado) e depois `tofu destroy`. Não dá para rodar pelo Actions porque o state da própria camada está no bucket que ela apaga |
+
+Depois: remova o registro DNS, apague as chaves do usuário de serviço se ainda existirem e confira no Console (*Governance → Tenancy Explorer*) que não sobrou nada.
 
 Related: [arquitetura](architecture.md), [problemas comuns](troubleshooting.md), [limitações conhecidas](known-limitations.md), [README](../README.md)
