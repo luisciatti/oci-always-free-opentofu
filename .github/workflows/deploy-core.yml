@@ -13,6 +13,8 @@ on:
           - core/network
           - environment
           - database
+          - application/appvm
+          - application/edge
       action:
         description: 'Ação'
         required: true
