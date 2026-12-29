@@ -6,7 +6,7 @@ Bootstrap único da infraestrutura — cria o backend de state remoto e o usuár
 ## Recursos criados
 | Recurso | Nome | Propósito |
 |---|---|---|
-| `oci_objectstorage_bucket` | `oci-testhub-tfstate` | Guarda os `.tfstate` de todas as layers seguintes (S3-compatible) |
+| `oci_objectstorage_bucket` | `myproject-tfstate` | Guarda os `.tfstate` de todas as layers seguintes (S3-compatible) |
 | `oci_identity_group` | `grp-automation` | Grupo de automação |
 | `oci_identity_user` | `svc-github-actions` | Usuário de serviço usado pelo GitHub Actions e localmente |
 | `oci_identity_user_group_membership` | — | Associa o usuário ao grupo |

@@ -38,7 +38,7 @@ resource "oci_identity_user" "automation" {
   compartment_id = var.tenancy_ocid
   name           = "svc-github-actions"
   description    = "Usuário de serviço para OpenTofu via GitHub Actions"
-  email          = "svc-github-actions@SEUDOMINIO.com"
+  email          = "svc-github-actions@example.com"
 }
 
 resource "oci_identity_user_group_membership" "automation" {

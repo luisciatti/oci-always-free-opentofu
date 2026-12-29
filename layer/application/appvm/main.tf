@@ -8,10 +8,10 @@ terraform {
   }
 
   backend "s3" {
-    bucket                      = "oci-testhub-tfstate"
+    bucket                      = "myproject-tfstate"
     key                         = "application/appvm/sa-saopaulo-1.tfstate"
     region                      = "sa-saopaulo-1"
-    endpoint                    = "https://gr3fdhs5ybbf.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
+    endpoint                    = "https://YOUR_NAMESPACE.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
     skip_region_validation      = true
     skip_credentials_validation = true
     skip_metadata_api_check     = true
@@ -36,10 +36,10 @@ variable "tenancy_ocid" {
 data "terraform_remote_state" "global" {
   backend = "s3"
   config = {
-    bucket                      = "oci-testhub-tfstate"
+    bucket                      = "myproject-tfstate"
     key                         = "core/global/sa-saopaulo-1.tfstate"
     region                      = "sa-saopaulo-1"
-    endpoint                    = "https://gr3fdhs5ybbf.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
+    endpoint                    = "https://YOUR_NAMESPACE.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
     skip_region_validation      = true
     skip_credentials_validation = true
     skip_metadata_api_check     = true
@@ -51,10 +51,10 @@ data "terraform_remote_state" "global" {
 data "terraform_remote_state" "security" {
   backend = "s3"
   config = {
-    bucket                      = "oci-testhub-tfstate"
+    bucket                      = "myproject-tfstate"
     key                         = "core/security/sa-saopaulo-1.tfstate"
     region                      = "sa-saopaulo-1"
-    endpoint                    = "https://gr3fdhs5ybbf.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
+    endpoint                    = "https://YOUR_NAMESPACE.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
     skip_region_validation      = true
     skip_credentials_validation = true
     skip_metadata_api_check     = true
@@ -66,10 +66,10 @@ data "terraform_remote_state" "security" {
 data "terraform_remote_state" "network" {
   backend = "s3"
   config = {
-    bucket                      = "oci-testhub-tfstate"
+    bucket                      = "myproject-tfstate"
     key                         = "core/network/sa-saopaulo-1.tfstate"
     region                      = "sa-saopaulo-1"
-    endpoint                    = "https://gr3fdhs5ybbf.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
+    endpoint                    = "https://YOUR_NAMESPACE.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
     skip_region_validation      = true
     skip_credentials_validation = true
     skip_metadata_api_check     = true
@@ -81,10 +81,10 @@ data "terraform_remote_state" "network" {
 data "terraform_remote_state" "database" {
   backend = "s3"
   config = {
-    bucket                      = "oci-testhub-tfstate"
+    bucket                      = "myproject-tfstate"
     key                         = "database/sa-saopaulo-1.tfstate"
     region                      = "sa-saopaulo-1"
-    endpoint                    = "https://gr3fdhs5ybbf.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
+    endpoint                    = "https://YOUR_NAMESPACE.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"
     skip_region_validation      = true
     skip_credentials_validation = true
     skip_metadata_api_check     = true
@@ -129,7 +129,7 @@ data "oci_core_images" "ubuntu" {
 }
 
 locals {
-  ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDOiw7VCOxZkNujM+v3ieNJbYw/haVXG7U5JvTtXNdVYed0lnXS9JD9doBkLYmbBpMm0cUAV7t9fAkyMBfSvIHZjRJMjHoPRNid4xzrq6LvGE6614pcs+SwFgWg3a2+HlQL4F4diitQF23cUfczlr9mZS0YoFKFU3XMg+lZWX/BoRLkYI1cukCFZJAxJEiJMfdFrk7lh8yTothVdlvqfmnDjST0mDND+lfNZnmfaBD/maFtulefrdWgcxM/7LCkLoITU6HNQ5CddvYfywzAb5Zc5sg/gkdG5tl/hfQFyFJslQZjDKwMPYF6aOGYUYXU46Z6ItCpP7Oyj0YNqOMcLtzbuZc6Sd1Bn2hVRIHEel28ERtdnEdmOGFEmhP7Z01QXsd6WMrjPgltiaMf3OlEIU1NN+Lv3KYZXLNFdw1bubyZtS/1gueyqCyrRnRm7b0X8EAFYnOv6aKt3l6aF2C9+Uz0Tvcz97706bL+KXU8UwbStVdDt5osW60QZCA8WWqRdJDEcwsxoNPLSCEzOaH1J6wxfJ1FeM+pT5Q8WKuT+5vPgeVVsFXs9ID5I2xc9hY1iN/FL3Ykpe6kmaxmrFGyQAiUyLG61ppTg7pSq+Mo+R3lhICsKPzccMhRPkTlmV0JGQCcRO1QBmCC3WZtHm07sSaoteqrYyWinHOU+7k+h0uFPQ== luisciatti@Laptop-Luis"
+  ssh_public_key = "REPLACE_WITH_YOUR_SSH_PUBLIC_KEY"
 }
 
 resource "oci_core_instance" "app" {
@@ -158,12 +158,12 @@ resource "oci_core_instance" "app" {
   metadata = {
     ssh_authorized_keys = local.ssh_public_key
     user_data = base64encode(templatefile("${path.module}/bootstrap.sh.tftpl", {
-      domain           = "diagramcode.online"
+      domain           = "app.example.com"
       acme_staging     = "true"
       db_host          = data.terraform_remote_state.database.outputs.db_private_ip
       db_secret_id     = local.db_app_secret_id
       jwt_secret_id    = local.jwt_secret_id
-      image_repo       = "ghcr.io/luisciatti/web2-backend"
+      image_repo       = "ghcr.io/your-user/your-backend"
       deploy_script    = file("${path.module}/files/app-deploy.sh")
       acme_staging     = "false"
       monitoring_files = local.monitoring_files

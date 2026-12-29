@@ -9,11 +9,11 @@ Primeira layer com backend remoto de verdade (state guardado no bucket criado pe
 | `oci_identity_compartment` | `cmp-app` | Compartment principal — "pasta lógica" onde moram rede, banco, VMs, etc |
 
 ## State
-Remoto — backend `s3` apontando para `oci-testhub-tfstate`, key `core/global/sa-saopaulo-1.tfstate`.
+Remoto — backend `s3` apontando para `myproject-tfstate`, key `core/global/sa-saopaulo-1.tfstate`.
 
 ```hcl
 backend "s3" {
-  bucket                      = "oci-testhub-tfstate"
+  bucket                      = "myproject-tfstate"
   key                         = "core/global/sa-saopaulo-1.tfstate"
   region                      = "sa-saopaulo-1"
   endpoint                    = "https://<namespace>.compat.objectstorage.sa-saopaulo-1.oraclecloud.com"

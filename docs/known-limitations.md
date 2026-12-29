@@ -9,7 +9,7 @@ Este é um projeto de **aprendizado e portfólio**. Listar o que não está idea
 | A policy do CI é ampla: `manage all-resources in tenancy` | `core/foundation` | Restringir por compartment e por tipo de recurso. |
 | O Bastion aceita sessões de `0.0.0.0/0` por padrão | `core/network` (`bastion_allowed_cidrs`) | Definir o(s) seu(s) CIDR(s) de administração. |
 | O `nsg-private` tem regras para as portas `6443` e `10250` (Kubernetes), sem uso | `core/network` | Remover as regras `private_ingress_k8s`. |
-| O `foundation` cria o usuário do CI com um e-mail de exemplo (`SEUDOMINIO.com`) | `core/foundation` | Usar `--service-user-email` no `configure.py`. |
+| O `foundation` cria o usuário do CI com um e-mail de exemplo (`svc-github-actions@example.com`) | `core/foundation` | Usar `--service-user-email` no `configure.py`. |
 
 ## Operação
 
