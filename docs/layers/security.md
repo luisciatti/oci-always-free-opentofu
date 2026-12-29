@@ -25,7 +25,7 @@ Primeira layer a **ler** dados de outra layer, em vez de só criar recursos isol
 data "terraform_remote_state" "global" {
   backend = "s3"
   config = {
-    bucket = "oci-testhub-tfstate"
+    bucket = "myproject-tfstate"
     key    = "core/global/sa-saopaulo-1.tfstate"
     # ... mesmos parâmetros skip_*/use_path_style/skip_s3_checksum
   }

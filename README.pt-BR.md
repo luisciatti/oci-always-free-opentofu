@@ -12,7 +12,6 @@
 Esta é a infraestrutura de uma aplicação full-stack real (backend Spring Boot e frontend web) que rodou em produção numa conta OCI de **custo zero**. Nasceu como projeto de faculdade (nota máxima) e foi feita para ser lida: cada camada tem uma página explicando **o que** cria e **por quê**, incluindo os erros que apareceram no caminho.
 
 - **Código da aplicação:** [luisciatti/web2_fullstack](https://github.com/luisciatti/web2_fullstack)
-- **Demonstração:** <https://diagramcode.online> (Always Free, sem garantia de disponibilidade)
 
 ## O que você encontra
 
@@ -21,7 +20,7 @@ Esta é a infraestrutura de uma aplicação full-stack real (backend Spring Boot
 | **Privado por padrão** | A VM da aplicação e o banco **não têm IP público**. O único acesso é o balanceador HTTPS (usuários) e o Bastion da OCI (administração). |
 | **Sem segredos no código** | Senhas e o segredo do JWT são gerados pelo OpenTofu, guardados no Vault da OCI e lidos em tempo de execução pela VM via **instance principal**, limitada a dois segredos. |
 | **State em camadas** | Oito camadas independentes, cada uma com seu state remoto; uma camada só enxerga o que a outra exporta explicitamente. |
-| **Entrega por PR** | O pull request comenta o `tofu plan` de cada camada alterada; o merge aplica. |
+| **Entrega por PR** | O pull request comenta o `tofu plan` de cada camada alterada; o merge aplica. Desligada por padrão: crie a variable `ENABLE_CI=true` no repositório para ligar. |
 | **Deploy que se recupera** | A VM busca a imagem `prod` a cada 5 minutos, checa a saúde e faz **rollback** (lembrando a versão ruim) se falhar. |
 | **Observabilidade** | Prometheus + Grafana com dashboard da API já provisionado, atrás de HTTPS. |
 

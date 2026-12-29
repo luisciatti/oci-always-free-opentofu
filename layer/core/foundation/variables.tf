@@ -17,5 +17,5 @@ variable "object_storage_namespace" {
 variable "state_bucket_name" {
   description = "Nome do bucket de tfstate"
   type        = string
-  default     = "oci-testhub-tfstate"
+  default     = "myproject-tfstate"
 }

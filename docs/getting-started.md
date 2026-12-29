@@ -36,7 +36,7 @@ O `--dry-run` mostra o diff sem alterar nada. Estando de acordo, rode sem ele, c
 
 Por que um script e não variáveis? Os blocos `backend "s3"` do OpenTofu não aceitam variáveis, e o mesmo bucket e endpoint aparecem em cada `terraform_remote_state`. Reescrever os valores num fork é o caminho mais simples e sem risco para o repositório original. O script se recusa a rodar duas vezes e rejeita chaves privadas.
 
-Pronto quando: `grep -rnE "gr3fdh|diagramcode\.online" layer` não retorna nada.
+Pronto quando: `grep -rnE "YOUR_NAMESPACE|app\.example\.com|REPLACE_WITH" layer` não retorna nada.
 
 ## 3. `foundation`: o bucket de state e o usuário do CI (à mão)
 
@@ -63,6 +63,8 @@ Por segurança, chaves privadas **não** passam pelo state. Gere no Console, no 
 Preencha `layer/.env` com a Customer Secret Key e, para uso local, rode `source layer/setup-env.sh` (precisa de `source`, não de execução direta).
 
 ## 5. GitHub: environment, secrets e Actions
+
+Os workflows de **plan em PR** e **apply no merge** vêm desligados: ligue-os criando a *variable* de repositório `ENABLE_CI` com o valor `true` (*Settings → Secrets and variables → Actions → Variables*). O **Deploy Core** (manual) funciona sempre.
 
 Os workflows usam o *environment* **`teste-hub`** (você pode renomeá-lo nos três arquivos de `.github/workflows/`). Em *Settings → Environments*, crie-o e adicione:
 

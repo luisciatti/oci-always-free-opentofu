@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Personalize this repository for YOUR OCI tenancy (run once, on a fresh fork).
 
-The code in `layer/` ships with the values of the original author hard-coded
-(Object Storage namespace, state bucket, domain, container image, SSH key...).
+The code in `layer/` ships with placeholder values hard-coded
+(YOUR_NAMESPACE, myproject, app.example.com, a dummy SSH key...).
 OpenTofu `backend` blocks cannot use variables, so instead of a sea of
 `-backend-config` flags this script rewrites those values in place.
 
@@ -24,12 +24,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Values shipped in the repository (what we replace).
-ORIG_NAMESPACE = "gr3fdhs5ybbf"
-ORIG_PREFIX = "oci-testhub"          # state bucket = <prefix>-tfstate, artifacts = <prefix>-app-artifacts
-ORIG_DOMAIN = "diagramcode.online"
-ORIG_IMAGE = "ghcr.io/luisciatti/web2-backend"
+ORIG_NAMESPACE = "YOUR_NAMESPACE"
+ORIG_PREFIX = "myproject"          # state bucket = <prefix>-tfstate, artifacts = <prefix>-app-artifacts
+ORIG_DOMAIN = "app.example.com"
+ORIG_IMAGE = "ghcr.io/your-user/your-backend"
 ORIG_REGION = "sa-saopaulo-1"
-ORIG_EMAIL = "svc-github-actions@SEUDOMINIO.com"
+ORIG_EMAIL = "svc-github-actions@example.com"
 SSH_KEY_RE = re.compile(r'(ssh_public_key\s*=\s*)"[^"\n]*"')
 
 SSH_PREFIXES = ("ssh-rsa ", "ssh-ed25519 ", "ecdsa-sha2-")

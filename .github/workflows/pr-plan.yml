@@ -8,6 +8,8 @@ on:
 
 jobs:
   detect-layers:
+    # CI is opt-in: set the repository variable ENABLE_CI=true (Settings > Variables)
+    if: vars.ENABLE_CI == 'true'
     runs-on: ubuntu-latest
     outputs:
       layers: ${{ steps.detect.outputs.layers }}
